@@ -10,8 +10,6 @@ RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
 # Old WordPress URLs → new one-page site (keeps Google links and old shares working)
-RewriteRule ^ru/?$ / [L,R=301]
-RewriteRule ^en/?$ / [L,R=301]
 RewriteRule ^wp-(admin|login\.php|content|includes)(/.*)?$ / [L,R=301]
 RewriteRule ^feed/?$ / [L,R=301]
 

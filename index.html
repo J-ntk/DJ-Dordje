@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/main.css?v=languages">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"DJ Dordje","description":"Диджей и живой вокал на свадьбы, дни рождения и корпоративы в Афинах и по всей Греции.","url":"https://djdordje.com/","telephone":"+306942770701","email":"info@djdordje.com","image":"https://djdordje.com/assets/img/og.jpg","areaServed":"Greece","address":{"@type":"PostalAddress","addressLocality":"Athens","addressCountry":"GR"},"priceRange":"ОТ 600€","sameAs":["https://www.instagram.com/djdordje_/","https://soundcloud.com/dj_dordje","https://t.me/DORDJE_44"]}
 </script>
@@ -26,7 +26,7 @@
 
 <!-- ============ CHOOSER (shown on first visit) ============ -->
 <div class="chooser" role="dialog" aria-modal="true" aria-labelledby="chooser-title">
-  <div class="chooser-top mono"><span>Dordje — DJ / Vocal — Athens</span><span style="color:#FF3B30">● Выбери сторону</span></div>
+  <div class="chooser-top mono"><span>Dordje — DJ / Vocal — Athens</span><label class="locale"><select aria-label="Язык / Language / Γλώσσα"><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option><option value="el" lang="el">Ελληνικά</option></select></label></div>
   <h1 id="chooser-title" class="disp">Что празднуем?</h1>
   <p class="chooser-hint mono">● Выбери сторону — и сет начнётся со звуком</p>
   <div class="chooser-grid">
@@ -45,6 +45,7 @@
 <header class="hdr">
   <div class="wrap hdr-in mono">
     <a href="#top" class="logo disp">Dordje</a>
+    <label class="locale"><select aria-label="Язык / Language / Γλώσσα"><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option><option value="el" lang="el">Ελληνικά</option></select></label>
     <nav class="nav" aria-label="Основное меню">
       <a href="#sound">Звук</a><a href="#who">Кто</a><a href="#night">Ночь</a><a href="#prices">Цены</a><a href="#photos">Фото</a><a href="#book" class="nav-book">Бронь ●</a>
     </nav>
@@ -349,6 +350,7 @@
   <a class="call" href="tel:+306942770701">Позвонить</a>
 </div>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/main.js?v=languages"></script>
 </body>
 </html>

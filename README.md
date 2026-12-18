@@ -7,7 +7,7 @@ New one-page site for **DJ Dordje** (DJ + live vocal, Athens), in the approved
 - **Side B — Вечеринка**: dark club theme, red-tinted hero, outlined "DORDJE", faster motion, club photos
 
 First-time visitors pick a side on the "Что празднуем?" screen; the choice is remembered.
-Same domain: **djdordje.com**. Language: Russian (Greek and English versions to come).
+Same domain: **djdordje.com**. Languages: Russian (default), English and Greek. The selector remembers the choice. Use ?lang=ru, ?lang=en or ?lang=el for direct links.
 
 ## Structure
 
@@ -15,11 +15,12 @@ Same domain: **djdordje.com**. Language: Russian (Greek and English versions to 
 DJ-Dordje/
 ├─ index.html              the whole site (all copy lives here)
 ├─ 404.html                "track not found" page
-├─ ru/index.html, en/index.html   redirect old WordPress URLs to /
+├─ ru/, en/, el/   open the selected language and preserve the event and section
 ├─ .htaccess               HTTPS, www→non-www, old URL redirects, caching (Apache/Hostinger)
 ├─ robots.txt, sitemap.xml
 └─ assets/
    ├─ css/main.css         design tokens per side (.side-a / .side-b) + all styles
+   ├─ js/translations.js   Russian text keys mapped to English and Greek
    ├─ js/main.js           side switch, chooser, animations, prices tracklist, booking form
    ├─ img/                 photos from the current site (resized), og.jpg, favicon.png
    └─ video/dordje-live.mp4   the banquet clip (converted from the original .mov)
@@ -78,4 +79,4 @@ The site is plain static files. Two ways, same as our other projects:
 
 - Real review texts (section 07)
 - Confirm WhatsApp number (old site had two: +30 694 277 0701 and +30 694 969 6096)
-- Greek and English versions
+- Check translated copy when changing Russian source text

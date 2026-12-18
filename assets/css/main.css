@@ -282,3 +282,47 @@ a:hover { color: var(--acc); }
   .track.open .wave-bars.prog { clip-path: none; }
   .wipe { display: none; }
 }
+
+/* Keep the locale and event selectors reachable in both modes. */
+.locale { display:inline-flex; flex:none; align-items:center; }
+.locale select { font:700 14px/1.2 Arial,sans-serif; color:inherit; background:transparent; border:1px solid currentColor; border-radius:6px; min-height:40px; padding:6px 9px; cursor:pointer; }
+.locale option { color:#111; background:white; }
+.locale select:focus-visible { outline:3px solid #ff503e; outline-offset:3px; }
+.chooser-top { align-items:center; }
+.chooser-grid { flex:1 0 auto; }
+.hdr-in { gap:8px 16px; }
+.hdr .locale { order:3; }
+.track-price { white-space:nowrap; }
+.track-name,.stats span,.hero-sub,.h2,.btn,.partners p,.book-title,.choice-name,.chooser h1 { overflow-wrap:anywhere; }
+.form input,.form select { width:100%; min-width:0; max-width:100%; }
+:lang(el).disp,html[lang=el] .track-name { line-height:1.08; }
+@media(max-width:1120px) and (min-width:761px){
+ .nav { order:4; flex:1 0 100%; justify-content:center; gap:10px 20px; }
+}
+@media(max-width:640px){
+ .hdr .locale { order:0; }
+ .hdr-in .switch { flex:1 0 100%; }
+ .switch button { flex:1; min-height:36px; padding:6px; font-size:12px; }
+ .hdr-in { padding-block:6px; }
+ .chooser-top { padding:14px 18px; font-size:11px; }
+ .chooser h1,.choice-name,.h2,.book-title { font-size:clamp(29px,8.5vw,46px); line-height:1.1; }
+ .chooser h1,.chooser-hint { padding-inline:18px; }
+ .choice-txt { left:18px;right:18px;bottom:20px; }
+ .choice { min-height:245px; }
+ .track-name { font-size:clamp(21px,6.6vw,30px); }
+ .stats div { padding:10px; }
+ .wipe strong { font-size:10vw; }
+ .btn { max-width:100%; white-space:normal; }
+}
+section[id] { scroll-margin-top:124px; }
+
+.night .rt b { min-width:min(240px,100%); max-width:100%; overflow-wrap:anywhere; }
+.crate strong,.review blockquote,.night .rt span,.track.bonus .track-price { overflow-wrap:anywhere; }
+.track.bonus .track-price { white-space:normal; }
+@media(max-width:520px) {
+  .night .row { grid-template-columns:1fr; }
+  .night .rt b { font-size:25px; }
+  .form-box,.review { padding:18px; }
+  .form select,.form input { font-size:16px; }
+  .choice:hover img,.choice:focus-visible img { transform:none; }
+}

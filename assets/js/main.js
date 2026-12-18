@@ -18,6 +18,62 @@
     return null;
   }
   var current = null;
+  var lang = 'ru';
+  var copy = window.dordjeCopy || {};
+  var pickers = document.querySelectorAll('.locale select');
+  var fields = [];
+  var schema = document.querySelector('script[type="application/ld+json"]');
+  var business = JSON.parse(schema.textContent);
+  var sourceDescription = business.description;
+  function translate(source) {
+    var pair = copy[source];
+    return pair && lang !== 'ru' ? pair[lang === 'en' ? 0 : 1] : source;
+  }
+  // Retain original nodes so language changes never replace input, media or focus state.
+  var walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    var node = walker.currentNode;
+    if (node.parentElement.closest('script,style,.locale')) continue;
+    if (copy[node.data.trim()]) fields.push([node, 'data', node.data]);
+  }
+  document.querySelectorAll('[alt],[aria-label],meta[content]').forEach(function (el) {
+    ['alt','aria-label','content'].forEach(function (key) {
+      var value = el.getAttribute(key);
+      if (value && copy[value]) fields.push([el.getAttributeNode(key), 'value', value]);
+    });
+  });
+  function setLanguage(next) {
+    lang = ['ru','en','el'].includes(next) ? next : 'ru';
+    doc.lang = lang;
+    var event = document.getElementById('f-type');
+    var index = event.selectedIndex;
+    fields.forEach(function (field) {
+      var source = field[2].trim();
+      field[0][field[1]] = field[2].replace(source, translate(source));
+    });
+    event.selectedIndex = index;
+    pickers.forEach(function (picker) { picker.value = lang; });
+    business.description = translate(sourceDescription);
+    business.priceRange = translate('ОТ 600€');
+    schema.textContent = JSON.stringify(business);
+    if (document.getElementById('form-box').classList.contains('done')) {
+      document.getElementById('wa-link').href = bookingUrl();
+    }
+  }
+  var saved;
+  try { saved = localStorage.getItem('dd-lang'); } catch (e) {}
+  var requested = new URLSearchParams(location.search).get('lang');
+  setLanguage(requested || saved);
+  if (requested === lang) { try { localStorage.setItem('dd-lang', lang); } catch (e) {} }
+  pickers.forEach(function (picker) {
+    picker.addEventListener('change', function () {
+      setLanguage(picker.value);
+      try { localStorage.setItem('dd-lang', lang); } catch (e) {}
+      var address = new URL(location.href);
+      address.searchParams.set('lang', lang);
+      history.replaceState(null, '', address.href);
+    });
+  });
 
   function apply(s) {
     current = s;
@@ -27,7 +83,7 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-side-btn') === s ? 'true' : 'false');
     });
     var sel = document.getElementById('f-type');
-    if (sel && !sel.dataset.touched) sel.value = s === 'a' ? 'Свадьба' : 'Вечеринка / день рождения';
+    if (sel && !sel.dataset.touched) sel.selectedIndex = s === 'a' ? 0 : 1;
     store(s);
   }
 
@@ -37,7 +93,7 @@
     var w = document.createElement('div');
     w.className = 'wipe';
     w.setAttribute('aria-hidden', 'true');
-    w.innerHTML = '<small>● ' + SIDES[s].label + '</small><strong>' + SIDES[s].name + '</strong>';
+    w.innerHTML = '<small>● ' + SIDES[s].label + '</small><strong>' + translate(SIDES[s].name) + '</strong>';
     body.appendChild(w);
     setTimeout(function () { apply(s); }, 520);
     setTimeout(function () { w.remove(); }, 1120);
@@ -175,18 +231,22 @@
   var sel = document.getElementById('f-type');
   if (sel) sel.addEventListener('change', function () { sel.dataset.touched = '1'; });
   var form = document.getElementById('book-form');
+  function bookingUrl() {
+    var d = new FormData(form);
+    var labels = {
+      ru: ['Привет, Дордже! Хочу забронировать дату.', 'Имя', 'Праздник', 'Дата', 'Гостей', 'Контакт'],
+      en: ['Hi DJ Dordje! I’d like to book a date.', 'Name', 'Event', 'Date', 'Guests', 'Contact'],
+      el: ['Γεια σου DJ Dordje! Θα ήθελα να κλείσω ημερομηνία.', 'Όνομα', 'Εκδήλωση', 'Ημερομηνία', 'Καλεσμένοι', 'Επικοινωνία']
+    }[lang];
+    var date = d.get('date') ? new Date(d.get('date') + 'T12:00:00').toLocaleDateString({ru:'ru-RU',en:'en-GB',el:'el-GR'}[lang]) : '—';
+    var values = [d.get('name'), d.get('type'), date, d.get('guests'), d.get('contact')];
+    var lines = values.map(function (value, i) { return labels[i+1] + ': ' + (value || '—'); });
+    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent([labels[0]].concat(lines).join('\n'));
+  }
   if (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var d = new FormData(form);
-      var date = d.get('date') ? new Date(d.get('date')).toLocaleDateString('ru-RU') : '—';
-      var msg = 'Привет, Дордже! Хочу забронировать дату.\n' +
-        'Имя: ' + (d.get('name') || '—') + '\n' +
-        'Праздник: ' + (d.get('type') || '—') + '\n' +
-        'Дата: ' + date + '\n' +
-        'Гостей: ' + (d.get('guests') || '—') + '\n' +
-        'Контакт: ' + (d.get('contact') || '—');
-      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+      var url = bookingUrl();
       if (!reduce) {
         var f = document.createElement('div'); f.className = 'flash'; f.setAttribute('aria-hidden', 'true');
         body.appendChild(f); setTimeout(function () { f.remove(); }, 700);
@@ -197,7 +257,7 @@
       setTimeout(function () { window.open(url, '_blank', 'noopener'); }, reduce ? 0 : 450);
     });
     var again = document.getElementById('form-again');
-    if (again) again.addEventListener('click', function () { document.getElementById('form-box').classList.remove('done'); form.reset(); });
+    if (again) again.addEventListener('click', function () { document.getElementById('form-box').classList.remove('done'); form.reset(); delete sel.dataset.touched; sel.selectedIndex = current === "b" ? 1 : 0; });
   }
 
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
