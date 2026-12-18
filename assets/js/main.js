@@ -20,7 +20,7 @@
   var current = null;
   var lang = 'ru';
   var copy = window.dordjeCopy || {};
-  var pickers = document.querySelectorAll('.locale select');
+  var pickers = document.querySelectorAll('.locale input');
   var fields = [];
   var schema = document.querySelector('script[type="application/ld+json"]');
   var business = JSON.parse(schema.textContent);
@@ -52,7 +52,7 @@
       field[0][field[1]] = field[2].replace(source, translate(source));
     });
     event.selectedIndex = index;
-    pickers.forEach(function (picker) { picker.value = lang; });
+    pickers.forEach(function (picker) { picker.checked = picker.value === lang; });
     business.description = translate(sourceDescription);
     business.priceRange = translate('ОТ 600€');
     schema.textContent = JSON.stringify(business);
