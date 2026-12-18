@@ -1,4 +1,4 @@
-/* DJ Dordje — Side A (weddings, light) / Side B (parties, dark) */
+/* DJ Big Teddy — Side A (weddings, light) / Side B (parties, dark) */
 
 /* ---------- Tokens per side ---------- */
 :root, .side-b {
@@ -96,8 +96,9 @@ a:hover { color: var(--acc); }
 .hero-sub { margin: 0; font-size: clamp(20px, 2.2vw, 26px); max-width: 640px; font-weight: 500; }
 .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 3; }
 .hero-btns .btn:not(.btn-acc) { color: #F2F2F2; }
-.hero-name { pointer-events: none; margin: 8px 0 0; font-size: clamp(88px, 20vw, 300px); line-height: .82; letter-spacing: -.02em; white-space: nowrap; }
+.hero-name { pointer-events: none; margin: 8px 0 0; font-size: min(15vw, 236px); line-height: .82; letter-spacing: -.02em; white-space: nowrap; }
 .letter { display: inline-block; }
+.hero-name .letter:nth-child(4) { margin-inline-start: .18em; }
 .side-a .letter { animation: dd-rise 1.2s cubic-bezier(.2,.8,.2,1) both; }
 .side-b .letter { animation: dd-punch .5s cubic-bezier(.2,1.5,.4,1) both; color: transparent; -webkit-text-stroke: 2px #F2F2F2; }
 .hero .letter.last { color: var(--acc); -webkit-text-stroke: 0; }
@@ -261,7 +262,7 @@ a:hover { color: var(--acc); }
 .mbar .call { background: var(--inv-bg); color: var(--inv-fg); }
 @media (max-width: 760px) {
   .mbar { display: flex; } .nav { display: none; } .sound .video-col { grid-column: auto; } .hdr-in { gap: 10px; }
-  .hero { min-height: 640px; } .hero-in { padding-bottom: 72px; gap: 18px; } .hero-name { font-size: 25vw; }
+  .hero { min-height: 640px; } .hero-in { padding-bottom: 72px; gap: 18px; }
   .wrap { padding-left: 20px; padding-right: 20px; } .sec-pad { padding-top: 72px; padding-bottom: 72px; }
 }
 

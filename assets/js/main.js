@@ -1,4 +1,4 @@
-/* DJ Dordje — interactions */
+/* DJ Big Teddy — interactions */
 (function () {
   'use strict';
   var WA_NUMBER = '306942770701'; // WhatsApp number that receives booking requests
@@ -19,7 +19,7 @@
   }
   var current = null;
   var lang = 'ru';
-  var copy = window.dordjeCopy || {};
+  var copy = window.bigTeddyCopy || {};
   var pickers = document.querySelectorAll('.locale input');
   var fields = [];
   var schema = document.querySelector('script[type="application/ld+json"]');
@@ -234,9 +234,9 @@
   function bookingUrl() {
     var d = new FormData(form);
     var labels = {
-      ru: ['Привет, Дордже! Хочу забронировать дату.', 'Имя', 'Праздник', 'Дата', 'Гостей', 'Контакт'],
-      en: ['Hi DJ Dordje! I’d like to book a date.', 'Name', 'Event', 'Date', 'Guests', 'Contact'],
-      el: ['Γεια σου DJ Dordje! Θα ήθελα να κλείσω ημερομηνία.', 'Όνομα', 'Εκδήλωση', 'Ημερομηνία', 'Καλεσμένοι', 'Επικοινωνία']
+      ru: ['Привет, Big Teddy! Хочу забронировать дату.', 'Имя', 'Праздник', 'Дата', 'Гостей', 'Контакт'],
+      en: ['Hi DJ Big Teddy! I’d like to book a date.', 'Name', 'Event', 'Date', 'Guests', 'Contact'],
+      el: ['Γεια σου DJ Big Teddy! Θα ήθελα να κλείσω ημερομηνία.', 'Όνομα', 'Εκδήλωση', 'Ημερομηνία', 'Καλεσμένοι', 'Επικοινωνία']
     }[lang];
     var date = d.get('date') ? new Date(d.get('date') + 'T12:00:00').toLocaleDateString({ru:'ru-RU',en:'en-GB',el:'el-GR'}[lang]) : '—';
     var values = [d.get('name'), d.get('type'), date, d.get('guests'), d.get('contact')];

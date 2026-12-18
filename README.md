@@ -1,10 +1,10 @@
-# DJ-Dordje — djdordje.com (redesign)
+# DJ Big Teddy — djdordje.com (redesign)
 
-New one-page site for **DJ Dordje** (DJ + live vocal, Athens), in the approved
+New one-page site for **DJ Big Teddy** (DJ + live vocal, Athens), in the approved
 "Black & White Tracklist" style with **Side A / Side B**:
 
 - **Side A — Свадьба**: light cream theme, warm hero video, slower motion, elegant photos
-- **Side B — Вечеринка**: dark club theme, red-tinted hero, outlined "DORDJE", faster motion, club photos
+- **Side B — Вечеринка**: dark club theme, red-tinted hero, outlined "BIG TEDDY", faster motion, club photos
 
 First-time visitors pick a side on the "Что празднуем?" screen; the choice is remembered.
 Same domain: **djdordje.com**. Languages: Russian (default), English and Greek. The selector remembers the choice. Use ?lang=ru, ?lang=en or ?lang=el for direct links.
@@ -47,7 +47,7 @@ message (name, type, date, guests, contact) to +30 694 277 0701. The client just
 
 ## Animations
 
-Letters of DORDJE rise in (A) or punch in (B) · equaliser in the "Now playing" bar ·
+Letters of BIG TEDDY rise in (A) or punch in (B) · equaliser in the "Now playing" bar ·
 marquee speed follows scroll speed (BPM) · section numbers flick like a CDJ ·
 headings slide in · photos go from B&W to colour on scroll · price "tracks" play a waveform ·
 red "needle drop" wipe when switching sides · flash + shake on form submit.
