@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://djdordje.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://djdordje.com/ru/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://djdordje.com/ru/"/><xhtml:link rel="alternate" hreflang="en" href="https://djdordje.com/en/"/><xhtml:link rel="alternate" hreflang="el" href="https://djdordje.com/"/></url>
+  <url><loc>https://djdordje.com/en/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://djdordje.com/ru/"/><xhtml:link rel="alternate" hreflang="en" href="https://djdordje.com/en/"/><xhtml:link rel="alternate" hreflang="el" href="https://djdordje.com/"/></url>
+  <url><loc>https://djdordje.com/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://djdordje.com/ru/"/><xhtml:link rel="alternate" hreflang="en" href="https://djdordje.com/en/"/><xhtml:link rel="alternate" hreflang="el" href="https://djdordje.com/"/></url>
 </urlset>

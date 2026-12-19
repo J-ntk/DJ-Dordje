@@ -18,61 +18,24 @@
     return null;
   }
   var current = null;
-  var lang = 'ru';
+  var lang = doc.lang || 'el';
   var copy = window.bigTeddyCopy || {};
-  var pickers = document.querySelectorAll('.locale input');
-  var fields = [];
-  var schema = document.querySelector('script[type="application/ld+json"]');
-  var business = JSON.parse(schema.textContent);
-  var sourceDescription = business.description;
   function translate(source) {
     var pair = copy[source];
     return pair && lang !== 'ru' ? pair[lang === 'en' ? 0 : 1] : source;
   }
-  // Retain original nodes so language changes never replace input, media or focus state.
-  var walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) {
-    var node = walker.currentNode;
-    if (node.parentElement.closest('script,style,.locale')) continue;
-    if (copy[node.data.trim()]) fields.push([node, 'data', node.data]);
-  }
-  document.querySelectorAll('[alt],[aria-label],meta[content]').forEach(function (el) {
-    ['alt','aria-label','content'].forEach(function (key) {
-      var value = el.getAttribute(key);
-      if (value && copy[value]) fields.push([el.getAttributeNode(key), 'value', value]);
-    });
-  });
-  function setLanguage(next) {
-    lang = ['ru','en','el'].includes(next) ? next : 'ru';
-    doc.lang = lang;
-    var event = document.getElementById('f-type');
-    var index = event.selectedIndex;
-    fields.forEach(function (field) {
-      var source = field[2].trim();
-      field[0][field[1]] = field[2].replace(source, translate(source));
-    });
-    event.selectedIndex = index;
-    pickers.forEach(function (picker) { picker.checked = picker.value === lang; });
-    business.description = translate(sourceDescription);
-    business.priceRange = translate('ОТ 600€');
-    schema.textContent = JSON.stringify(business);
-    if (document.getElementById('form-box').classList.contains('done')) {
-      document.getElementById('wa-link').href = bookingUrl();
-    }
-  }
-  var saved;
-  try { saved = localStorage.getItem('dd-lang'); } catch (e) {}
+  var paths = {ru:'/ru/',en:'/en/',el:'/'};
   var requested = new URLSearchParams(location.search).get('lang');
-  setLanguage(requested || saved);
-  if (requested === lang) { try { localStorage.setItem('dd-lang', lang); } catch (e) {} }
-  pickers.forEach(function (picker) {
-    picker.addEventListener('change', function () {
-      setLanguage(picker.value);
-      try { localStorage.setItem('dd-lang', lang); } catch (e) {}
-      var address = new URL(location.href);
-      address.searchParams.set('lang', lang);
-      history.replaceState(null, '', address.href);
-    });
+  function openLanguage(next) {
+    var url = new URL(location.href);
+    url.pathname = paths[next];
+    url.searchParams.delete('lang');
+    location.href = url.href;
+  }
+  if (paths[requested] && requested !== lang) openLanguage(requested);
+  document.querySelectorAll('.locale input').forEach(function(picker) {
+    picker.checked = picker.value === lang;
+    picker.addEventListener('change', function(){if(picker.value !== lang) openLanguage(picker.value);});
   });
 
   function apply(s) {
