@@ -245,10 +245,8 @@ a:hover { color: var(--acc); }
 .form button { margin-top: 10px; background: var(--inv-fg); color: var(--inv-bg); border: 0; padding: 18px; min-height: 52px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
 .form button:hover { background: var(--acc); color: var(--acc-ink); }
 .form-note { margin: 0; font-size: 13px; color: var(--inv-body); }
-.sent { display: none; flex-direction: column; gap: 12px; padding: 24px 0; }
-.form-box.done .form { display: none; }
-.form-box.done .sent { display: flex; }
-.sent b { font-family: 'Oswald', sans-serif; font-size: 48px; line-height: 1; text-transform: uppercase; }
+.booking-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr)); gap: 10px; }
+.booking-actions button { padding-inline: 8px; margin: 0; }
 
 /* ---------- Partners / footer ---------- */
 .partners { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 40px; padding-bottom: 40px; }
