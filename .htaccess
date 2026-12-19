@@ -7,7 +7,9 @@ RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://djdordje.com%{REQUEST_URI} [R=301,L,NE]
 RewriteRule ^el/?$ / [R=301,L]
 RewriteRule ^privacy-policy/?$ /ru/privacy-policy/ [R=301,L]
-RewriteRule ^en/privacy-policy/?$ /ru/privacy-policy/ [R=301,L]
+RewriteRule ^privacy-ru\.html$ /ru/privacy-policy/ [R=301,L]
+RewriteRule ^privacy-en\.html$ /en/privacy-policy/ [R=301,L]
+RewriteRule ^privacy-el\.html$ /el/privacy-policy/ [R=301,L]
 RedirectMatch 404 ^/(\.git|README\.md|\.gitattributes|\.gitignore)(/|$)
 <IfModule mod_expires.c>
 ExpiresActive On
