@@ -190,11 +190,11 @@
     });
   });
 
-  /* ---------- Booking form → WhatsApp + beat drop ---------- */
+  /* ---------- Booking form → WhatsApp or Telegram + beat drop ---------- */
   var sel = document.getElementById('f-type');
   if (sel) sel.addEventListener('change', function () { sel.dataset.touched = '1'; });
   var form = document.getElementById('book-form');
-  function bookingUrl() {
+  function bookingUrl(channel) {
     var d = new FormData(form);
     var labels = {
       ru: ['Привет, Big Teddy! Хочу забронировать дату.', 'Имя', 'Праздник', 'Дата', 'Гостей', 'Контакт'],
@@ -204,23 +204,20 @@
     var date = d.get('date') ? new Date(d.get('date') + 'T12:00:00').toLocaleDateString({ru:'ru-RU',en:'en-GB',el:'el-GR'}[lang]) : '—';
     var values = [d.get('name'), d.get('type'), date, d.get('guests'), d.get('contact')];
     var lines = values.map(function (value, i) { return labels[i+1] + ': ' + (value || '—'); });
-    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent([labels[0]].concat(lines).join('\n'));
+    var chat = channel === 'tg' ? 'https://t.me/MYSTUDYGR' : 'https://wa.me/' + WA_NUMBER;
+    return chat + '?text=' + encodeURIComponent([labels[0]].concat(lines).join('\n'));
   }
   if (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var url = bookingUrl();
+      var url = bookingUrl(ev.submitter && ev.submitter.value);
+      window.open(url, '_blank', 'noopener,noreferrer');
       if (!reduce) {
         var f = document.createElement('div'); f.className = 'flash'; f.setAttribute('aria-hidden', 'true');
         body.appendChild(f); setTimeout(function () { f.remove(); }, 700);
         body.classList.add('shake'); setTimeout(function () { body.classList.remove('shake'); }, 460);
       }
-      document.getElementById('form-box').classList.add('done');
-      var link = document.getElementById('wa-link'); if (link) link.href = url;
-      setTimeout(function () { window.open(url, '_blank', 'noopener'); }, reduce ? 0 : 450);
     });
-    var again = document.getElementById('form-again');
-    if (again) again.addEventListener('click', function () { document.getElementById('form-box').classList.remove('done'); form.reset(); delete sel.dataset.touched; sel.selectedIndex = current === "b" ? 1 : 0; });
   }
 
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();

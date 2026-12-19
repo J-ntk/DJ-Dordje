@@ -42,8 +42,7 @@ DJ-Dordje/
 
 ## Booking form
 
-No server needed: on submit it plays the "beat drop", then opens WhatsApp with a ready-made
-message (name, type, date, guests, contact) to +30 694 277 0701. The client just presses Send.
+Visitors can open a booking draft in WhatsApp (+30 694 277 0701) or Telegram (@MYSTUDYGR). They confirm each message in the app. The form stays filled for a second send.
 
 ## Animations
 
