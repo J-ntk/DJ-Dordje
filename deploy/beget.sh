@@ -10,10 +10,12 @@ domain="https://djdordje.com"
 live="$site/public_html"
 previous="$site/.deploy-previous-static"
 state="$site/.deploy-commit"
+rejected="$site/.deploy-rejected"
 exec 9>"$site/.deploy.lock"
 flock -n 9 || exit 0
 commit="$(git --git-dir="$repo" rev-parse --verify FETCH_HEAD^{commit})"
 if [[ -f "$state" && "$(cat "$state")" == "$commit" ]]; then exit 0; fi
+if [[ -f "$rejected" && "$(cat "$rejected")" == "$commit" ]]; then exit 0; fi
 if [[ ! -s "$live/index.html" || -e "$live/wp-config.php" ]]; then
   echo "Refusing deployment: active web root is not the static site." >&2; exit 1
 fi
@@ -28,10 +30,13 @@ cleanup() {
   result=$?
   trap - EXIT
   if [[ "$success" -eq 0 ]]; then
+    printf '%s\n' "$commit" > "$rejected" || true
+    echo "$(date -Is) Rejected $commit; fix in a new commit or clear .deploy-rejected to retry." >&2
     if [[ -d "$prior" ]]; then
       if [[ -d "$live" ]]; then mv "$live" "$site/.deploy-failed-$stamp"; fi
       mv "$prior" "$live"
       echo "$(date -Is) Rolled back $commit" >&2
+      [[ ! -d "$site/.deploy-failed-$stamp" ]] || rm -rf -- "$site/.deploy-failed-$stamp"
     fi
     if [[ -d "$retired" && ! -e "$previous" ]]; then mv "$retired" "$previous"; fi
   fi
@@ -99,6 +104,7 @@ mv "$prior" "$previous"
 printf '%s\n' "$commit" > "$state.tmp"
 mv "$state.tmp" "$state"
 success=1
+rm -f -- "$rejected"
 # Only discard the previous automatically-created snapshot, keeping the latest one and the WordPress backup.
 [[ ! -d "$retired" ]] || rm -rf -- "$retired"
 echo "$(date -Is) Deployed $commit successfully"
