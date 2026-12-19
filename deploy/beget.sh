@@ -55,12 +55,13 @@ for relative in index.html ru/index.html en/index.html; do
   grep -Fq "<html lang=\"$lang\"" "$scratch/$relative"
   grep -Fq "rel=\"canonical\" href=\"$domain$route\"" "$scratch/$relative"
   grep -Fq "id=\"book-form\"" "$scratch/$relative"
-  if grep -Eiq '<meta[^>]+name=["\x27]robots["\x27][^>]+noindex' "$scratch/$relative"; then echo "Unexpected noindex in $relative" >&2; exit 1; fi
+  if grep -Eiq '<meta[^>]*robots[^>]*noindex' "$scratch/$relative"; then echo "Unexpected noindex in $relative" >&2; exit 1; fi
   grep -Fq "<loc>$domain$route</loc>" "$scratch/sitemap.xml"
 done
 grep -Fq "Sitemap: $domain/sitemap.xml" "$scratch/robots.txt"
 # Create the copy INSIDE the domain directory so Beget grants its web-server ACLs.
 # Never move Git-cloned files straight from the account home directory.
+chmod -R u+rwX,go+rX "$scratch"
 umask 022
 mkdir "$stage"
 cp -r "$scratch"/. "$stage"/
