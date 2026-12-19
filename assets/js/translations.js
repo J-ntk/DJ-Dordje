@@ -1,5 +1,7 @@
 // Russian source text maps to English and Greek, respectively.
 window.bigTeddyCopy = {
+  "Политика конфиденциальности": ["Privacy notice","Πολιτική απορρήτου"],
+  "При открытии чата выбранное приложение получает данные через ссылку. Чтобы связаться с Игорем, нажмите «Отправить» в чате.": ["Opening a chat shares your details with the chosen app through a link. Tap Send there to contact Igor.","Όταν ανοίγεις τη συνομιλία, τα στοιχεία σου διαβιβάζονται με σύνδεσμο στην εφαρμογή που επέλεξες. Πάτησε «Αποστολή» εκεί για να επικοινωνήσεις με τον Ιγκόρ."],
   "DJ Big Teddy — диджей и живой вокал на свадьбу и вечеринку в Афинах": ["DJ Big Teddy — DJ and live vocals for weddings and parties in Athens","DJ Big Teddy — DJ και ζωντανό τραγούδι για γάμους και πάρτι στην Αθήνα"],
   "Диджей и живой вокал на свадьбы, дни рождения и корпоративы в Афинах и по всей Греции.": ["DJ and live vocals for weddings, birthdays and corporate events in Athens and across Greece.","DJ και ζωντανό τραγούδι για γάμους, γενέθλια και εταιρικές εκδηλώσεις στην Αθήνα και σε όλη την Ελλάδα."],
   "● Выбери сторону": ["● Pick a side","● Διάλεξε πλευρά"],

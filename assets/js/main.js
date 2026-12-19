@@ -45,6 +45,7 @@
   function setLanguage(next) {
     lang = ['ru','en','el'].includes(next) ? next : 'ru';
     doc.lang = lang;
+    document.querySelectorAll('[data-privacy]').forEach(function (a) { a.href = 'privacy-' + lang + '.html'; });
     var event = document.getElementById('f-type');
     var index = event.selectedIndex;
     fields.forEach(function (field) {
